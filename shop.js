@@ -91,11 +91,30 @@ function addToCart(productName, productPrice) {
     cart.push({ productName, productPrice });
     localStorage.setItem('cart', JSON.stringify(cart));
     alert(`${productName} has been added to the cart!`);
+
+    // Pendo Track Event: product added to cart
+    if (typeof pendo !== 'undefined') {
+      pendo.track("product_added_to_cart", {
+        productName: productName,
+        productPrice: productPrice,
+        cartItemCount: cart.length,
+        cartTotal: cart.reduce(function(sum, item) { return sum + item.productPrice; }, 0)
+      });
+    }
+
     window.location.href = "cart.html"; // Redirect to cart page
   }
   
   // Buy Now function
   function buyNow(productName, productPrice) {
+    // Pendo Track Event: buy now initiated
+    if (typeof pendo !== 'undefined') {
+      pendo.track("buy_now_initiated", {
+        productName: productName,
+        productPrice: productPrice
+      });
+    }
+
     window.location.href = `product-details.html?product=${encodeURIComponent(productName)}&price=${productPrice}`;
   }
   

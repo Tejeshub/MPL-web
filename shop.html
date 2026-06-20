@@ -373,13 +373,36 @@
        // Function to remove item from cart
        function removeFromCart(index) {
          let cart = JSON.parse(localStorage.getItem('cart')) || [];
+         var removedItem = cart[index];
          cart.splice(index, 1);  // Remove the item at the specified index
          localStorage.setItem('cart', JSON.stringify(cart));
+
+         // Pendo Track Event: cart item removed
+         if (typeof pendo !== 'undefined') {
+           pendo.track("cart_item_removed", {
+             productName: removedItem ? removedItem.productName : "unknown",
+             productPrice: removedItem ? removedItem.productPrice : 0,
+             remainingCartItemCount: cart.length,
+             remainingCartTotal: cart.reduce(function(sum, item) { return sum + item.productPrice; }, 0)
+           });
+         }
+
          window.location.reload();  // Reload the page to update the cart
        }
    
        // Proceed to checkout
        function proceedToCheckout() {
+         var cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+         // Pendo Track Event: checkout initiated
+         if (typeof pendo !== 'undefined') {
+           pendo.track("checkout_initiated", {
+             cartTotal: cart.reduce(function(sum, item) { return sum + item.productPrice; }, 0),
+             cartItemCount: cart.length,
+             productNames: cart.map(function(item) { return item.productName; }).join(", ")
+           });
+         }
+
          alert('Proceeding to checkout...');
          // You can implement the actual checkout flow here
        }
