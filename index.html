@@ -103,7 +103,7 @@
         </div>
         <div class="form">
             <input type="text" placeholder="Your E-mail address">
-            <button class="normal">Sign Up</button>
+            <button class="normal" onclick="handleNewsletterSignup()">Sign Up</button>
         </div>
     </section>
     <!-- -------------------------///NEWSLATER/// ----------------------------------------------->
@@ -159,6 +159,17 @@
     <!-----------------------------////-FOOTER////--------------------------------------------------->
     <script src="script.js"></script>
     <script src="shop.js"></script>
+    <script>
+    // Pendo Track Event: newsletter signup
+    function handleNewsletterSignup() {
+        if (typeof pendo !== 'undefined') {
+            pendo.track("newsletter_signup", {
+                signupSource: "homepage_footer",
+                pageLocation: window.location.pathname
+            });
+        }
+    }
+    </script>
 </body>
 
 </html>
